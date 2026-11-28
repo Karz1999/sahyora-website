@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_v1/
 
-Sitemap: https://sahyoraworks.com/sitemap.xml
+Sitemap: https://karz1999.github.io/sahyora-website/sitemap.xml
