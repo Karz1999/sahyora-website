@@ -28,7 +28,7 @@ jobs:
       - name: Prepare site files
         run: |
           mkdir public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_v1/' --exclude='.DS_Store' ./ public/
+          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_v1/' --exclude='public/' --exclude='.DS_Store' ./ public/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
