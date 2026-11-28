@@ -27,8 +27,17 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare site files
         run: |
-          mkdir public
-          rsync -a --exclude='.git/' --exclude='.github/' --exclude='_v1/' --exclude='public/' --exclude='.DS_Store' ./ public/
+          mkdir -p public
+          rsync -a \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='_v1/' \
+            --exclude='public/' \
+            --exclude='.DS_Store' \
+            --exclude='._*' \
+            --exclude='.gitignore' \
+            --exclude='README.md' \
+            ./ public/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:
