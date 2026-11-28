@@ -1,6 +1,6 @@
 # Sahyora website
 
-Plain HTML, CSS and JS with no build step. The GitHub Pages workflow deploys the site when changes are pushed to `main`. The site is hosted at `https://karz1999.github.io/sahyora-website/`; a custom domain can be connected later.
+Plain HTML, CSS and JS with no build step. The GitHub Pages workflow deploys the site when changes are pushed to `main`. The site is hosted at `https://sahyoraworks.com/` through GitHub Pages.
 
 | File | What it is |
 |---|---|
@@ -10,9 +10,9 @@ Plain HTML, CSS and JS with no build step. The GitHub Pages workflow deploys the
 | `js/main.js` | anime.js animations, the enquiry list and the WhatsApp form. The WhatsApp number is in `CONFIG` at the top |
 | `_v1/` | The first version, kept for reference. Excluded from the GitHub Pages deployment |
 
-## GitHub Pages
+## GitHub Pages and custom domain
 
-The workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages. To connect a custom domain later, configure it in **Settings → Pages** after updating the domain's DNS records.
+The workflow in `.github/workflows/pages.yml` publishes the site to GitHub Pages. `CNAME` configures `sahyoraworks.com` as the custom domain. The domain's apex A records and `www` CNAME should point to GitHub Pages; enable HTTPS in **Settings → Pages** after the certificate is ready.
 
 ## After launch (SEO)
 1. Add the site to Google Search Console and submit `https://sahyoraworks.com/sitemap.xml`.
