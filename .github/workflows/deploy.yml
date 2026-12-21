@@ -32,6 +32,7 @@ jobs:
             --exclude='.git/' \
             --exclude='.github/' \
             --exclude='_v1/' \
+            --exclude='tools/' \
             --exclude='public/' \
             --exclude='.DS_Store' \
             --exclude='._*' \
@@ -47,3 +48,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Tell Bing and other IndexNow search engines about the pages
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 61a22f7289317c00a7c427b784f01a02
+          SITE_HOST: sahyoraworks.com
+        run: |
+          sleep 30
+          urls=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//' | jq -R . | jq -s -c .)
+          body=$(jq -n -c --arg host "$SITE_HOST" --arg key "$INDEXNOW_KEY" --argjson urls "$urls" \
+            '{host: $host, key: $key, keyLocation: ("https://" + $host + "/" + $key + ".txt"), urlList: $urls}')
+          curl -sS -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "$body" -w 'IndexNow HTTP %{http_code}\n'

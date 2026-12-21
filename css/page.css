@@ -1,0 +1,61 @@
+/* Service pages: layout on top of style.css (colours, nav, footer, buttons and FAQ come from there) */
+a.enquiry-btn { text-decoration: none; }
+.pg-hero { padding: 140px var(--gutter) 80px; }
+.pg-hero-inner { max-width: var(--max); margin: 0 auto; }
+.crumbs { font-size: 14px; margin: 0 0 22px; color: var(--on-strong-mute); }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.crumbs li + li::before { content: "/"; margin-right: 6px; opacity: .6; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.pg-hero h1 { font-size: clamp(34px, 5vw, 64px); font-weight: 700; max-width: 20ch; letter-spacing: -.03em; }
+.pg-hero h1 span { color: var(--hl); }
+.pg-kn { font-family: var(--kn); font-size: 17px; margin: 16px 0 0; color: var(--on-strong-mute); }
+.pg-hero .lead { font-size: 19px; }
+.pg-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+
+.pg-sec { padding: 90px var(--gutter); }
+.pg-sec.alt { background: var(--paper-2); }
+.pg-wrap { max-width: var(--max); margin: 0 auto; }
+.pg-sec h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; letter-spacing: -.02em; max-width: 24ch; margin-bottom: 18px; }
+.pg-sec h2 span { color: var(--brand-hl); }
+.pg-text { max-width: 46em; color: var(--ink-2); font-size: 18px; }
+.pg-text p { margin: 0 0 18px; }
+
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 36px; padding: 0; list-style: none; }
+.pg-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.pg-sec.alt .pg-card { background: var(--paper); }
+.pg-card h3 { font-size: 20px; margin-bottom: 10px; color: var(--brand); }
+.pg-card p { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+.pg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.pg-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+.pg-list li { position: relative; padding-left: 28px; color: var(--ink-2); }
+.pg-list li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--brand-hl); font-weight: 700; }
+
+.pg-steps { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: s; display: grid; gap: 14px; }
+.pg-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.pg-steps li::before { content: counter(s); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--paper); font-weight: 700; }
+.pg-steps b { display: block; color: var(--ink); }
+.pg-steps span { color: var(--ink-2); font-size: 16px; }
+
+.pg-areas { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 20px 0 0; list-style: none; }
+.pg-areas li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 15px; background: var(--paper); }
+
+.pg-related { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 30px; padding: 0; list-style: none; }
+.pg-related a { display: block; height: 100%; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 18px 20px; background: var(--paper); transition: border-color .2s, transform .2s var(--ease); }
+.pg-related a:hover { border-color: var(--brand-hl); transform: translateY(-2px); }
+.pg-related b { display: block; color: var(--brand); font-size: 17px; }
+.pg-related small { color: var(--ink-2); font-size: 14.5px; }
+
+.pg-band { padding: 90px var(--gutter); text-align: center; }
+.pg-band h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 700; margin: 0 auto 14px; max-width: 20ch; }
+.pg-band p { color: var(--on-strong-mute); margin: 0 auto; max-width: 40em; }
+.pg-band .pg-cta { justify-content: center; }
+
+.pg-hub h3 { font-size: 22px; margin: 0 0 4px; }
+
+@media (max-width: 860px) {
+  .pg-two { grid-template-columns: 1fr; gap: 36px; }
+  .pg-hero { padding: 120px var(--gutter) 64px; }
+  .pg-sec, .pg-band { padding-block: 64px; }
+}

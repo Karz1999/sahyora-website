@@ -18,6 +18,10 @@
   const waLink = (text, to = CONFIG.whatsapp) => `https://wa.me/${to}?text=${encodeURIComponent(text)}`;
   $$('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  /* analytics: shared helpers live in js/analytics.js (page views, link clicks, sections, FAQ) */
+  const track = (name, params) => { if (window.sahyoraTrack) window.sahyoraTrack(name, params); };
+  const whereIs = (el) => (window.sahyoraWhere ? window.sahyoraWhere(el) : 'other');
+
   /* ---------------- header ---------------- */
   const nav = $('.nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
@@ -349,8 +353,8 @@
   }
   function toggle(service, el) {
     const i = picked.indexOf(service);
-    if (i > -1) picked.splice(i, 1);
-    else picked.push(service);
+    if (i > -1) { picked.splice(i, 1); track('remove_from_enquiry', { service }); }
+    else { picked.push(service); track('add_to_enquiry', { service, link_location: el ? whereIs(el) : 'enquiry_drawer' }); }
     if (el && animate) A({ targets: el, scale: [0.85, 1], duration: 500, easing: 'easeOutBack' });
     save(); render(); bump();
   }
@@ -372,7 +376,7 @@
   const drawer = $('#drawer');
   const openDrawer = () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); $('.drawer-close').focus(); };
   const closeDrawer = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); };
-  $$('[data-open-drawer]').forEach((b) => b.addEventListener('click', openDrawer));
+  $$('[data-open-drawer]').forEach((b) => b.addEventListener('click', () => { openDrawer(); track('enquiry_drawer_open', { items_count: picked.length }); }));
   $$('[data-close-drawer]').forEach((b) => b.addEventListener('click', closeDrawer));
   drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
@@ -380,6 +384,8 @@
   sendBtn.addEventListener('click', (e) => {
     if (!picked.length) { e.preventDefault(); toast('Add a service first'); return; }
     sendBtn.target = '_blank';
+    track('whatsapp_click', { link_location: 'enquiry_drawer', contact_person: CONFIG.whatsapp });
+    track('generate_lead', { method: 'whatsapp_enquiry_list', items_count: picked.length, services: picked.join(', ').slice(0, 100) });
   });
 
   /* ---------------- contact form → WhatsApp ---------------- */
@@ -388,7 +394,8 @@
     const f = e.currentTarget;
     let ok = true;
     ['name', 'phone'].forEach((n) => { const v = f[n].value.trim().length > 1; f[n].classList.toggle('invalid', !v); if (!v) ok = false; });
-    if (!ok) { toast('Please add your name and phone'); return; }
+    if (!ok) { toast('Please add your name and phone'); track('form_error', { form: 'enquiry' }); return; }
+    track('generate_lead', { method: 'whatsapp_form', service_category: f.division.value, items_count: picked.length });
     const msg = [
       'Hello Sahyora team,',
       '',

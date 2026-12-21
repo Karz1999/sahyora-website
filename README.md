@@ -21,7 +21,37 @@ To enable deployment:
 3. Open **Actions** and confirm that **Deploy website to GitHub Pages** completes successfully.
 4. Visit the Pages URL shown in the workflow's `github-pages` deployment environment. For a project repository, the URL is `https://USERNAME.github.io/REPOSITORY-NAME/`.
 
-The workflow does not configure a custom domain. After choosing the repository name and confirming the Pages URL, update the existing canonical, Open Graph, structured-data, `robots.txt`, and `sitemap.xml` URLs in `index.html`, `robots.txt`, and `sitemap.xml` to match that URL. A custom domain can be configured later in GitHub Pages.
+The custom domain `sahyoraworks.com` is set in the repository's **Settings → Pages**. All canonical, Open Graph, structured-data, `robots.txt` and `sitemap.xml` URLs use `https://sahyoraworks.com/`. If the domain ever changes, update them all, plus `SITE` in `tools/build_pages.py`.
+
+## Service pages and SEO
+
+The live site is https://sahyoraworks.com/. Each service has its own page under `services/` (for example `services/construction-company-chikkamagaluru/`), with its own title, description, FAQ and structured data. These pages and `sitemap.xml` are generated:
+
+1. Edit the content in `tools/build_pages.py`.
+2. Run `python tools/build_pages.py` from the repository root.
+3. Commit the changed files under `services/` and `sitemap.xml`.
+
+The homepage (`index.html`) is edited by hand. `tools/` is not deployed.
+
+After each deploy, the workflow sends every URL in `sitemap.xml` to IndexNow, which passes them to Bing and other IndexNow search engines. The key file `61a22f7289317c00a7c427b784f01a02.txt` at the site root proves ownership. Keep it, and keep the key in `.github/workflows/deploy.yml` the same.
+
+## Analytics (Google Analytics 4)
+
+GA4 loads only after you set a real Measurement ID. Replace `G-XXXXXXXXXX` in `js/analytics.js`. Every page loads that file.
+
+GA4 reports visitors, sessions, traffic sources, landing pages, engagement time, scroll depth and outbound clicks without extra setup. `js/main.js` also sends these custom events:
+
+| Event | When it fires |
+| --- | --- |
+| `generate_lead` | The contact form or enquiry list is sent on WhatsApp |
+| `whatsapp_click` | Any WhatsApp button is clicked (`link_location` names the section) |
+| `click_to_call` / `email_click` / `directions_click` / `social_click` | Phone, email, Google Maps, Instagram or LinkedIn links |
+| `add_to_enquiry` / `remove_from_enquiry` | A service is added to or removed from the enquiry list |
+| `section_view` | A section reaches the middle of the screen (shows where people stop scrolling) |
+| `faq_open` / `civil_card_open` / `enquiry_drawer_open` / `form_error` | Smaller interactions |
+| `page_not_found` | Someone lands on the 404 page |
+
+No names, phone numbers or messages are sent to Google.
 
 ## Local preview
 
