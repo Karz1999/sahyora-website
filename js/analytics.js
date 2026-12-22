@@ -1,21 +1,12 @@
-/* Google Analytics 4 for every page of sahyoraworks.com.
-   Put your Measurement ID below (GA4 → Admin → Data streams → Web → Measurement ID).
+/* Event tracking for every page of sahyoraworks.com.
+   The Google tag itself (GTM-MWTN3P7B) is pasted at the top of each page's <head>,
+   as Google asks, so its checker can find it. This file only sends events to it.
    Never send names, phone numbers or messages to Google. */
 (function () {
   'use strict';
-  var GA_ID = 'G-XXXXXXXXXX';
-
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  var on = /^G-[A-Z0-9]+$/.test(GA_ID) && GA_ID !== 'G-XXXXXXXXXX';
-  if (on) {
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
-    window.gtag('js', new Date());
-    window.gtag('config', GA_ID);
-  }
+  var on = true;
 
   function track(name, params) {
     if (!on) return;
