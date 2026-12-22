@@ -1,5 +1,5 @@
 /* Event tracking for every page of sahyoraworks.com.
-   The Google tag itself (G-4F73MCC7WC) is pasted at the top of each page's <head>,
+   The Google tag itself (G-H5VX80HPK3) is pasted at the top of each page's <head>,
    as Google asks, so its checker can find it. This file only sends events to it.
    Never send names, phone numbers or messages to Google. */
 (function () {
