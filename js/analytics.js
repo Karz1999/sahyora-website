@@ -6,11 +6,24 @@
   'use strict';
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-  var on = true;
+  // Count the live site only, so local previews don't show up as visitors.
+  var on = /^(www\.)?sahyoraworks\.com$/.test(location.hostname);
+  if (!on) window['ga-disable-G-H5VX80HPK3'] = true;
+
+  // Which kind of page, and which service, each event came from
+  function serviceSlug(path) {
+    var m = /\/services\/([a-z0-9-]+)\//.exec(path);
+    return m ? m[1] : '';
+  }
+  var pageService = serviceSlug(location.pathname);
+  var pageType = pageService ? 'service' : /\/services\/(index\.html)?$/.test(location.pathname) ? 'services_list' : 'home';
 
   function track(name, params) {
     if (!on) return;
-    try { window.gtag('event', name, params || {}); } catch (e) { /* ignore */ }
+    var data = { page_type: document.body && document.body.getAttribute('data-page') === '404' ? 'not_found' : pageType };
+    if (pageService && data.page_type !== 'not_found') data.service_page = pageService;
+    for (var key in params) data[key] = params[key];
+    try { window.gtag('event', name, data); } catch (e) { /* ignore */ }
   }
   function where(el) {
     if (el.closest('.nav')) return 'header';
@@ -39,7 +52,17 @@
       track('directions_click', { link_location: loc });
     } else if (/instagram\.com|linkedin\.com/.test(href)) {
       track('social_click', { link_location: loc, platform: href.indexOf('instagram') > -1 ? 'instagram' : 'linkedin' });
+    } else if (a.host === location.host && serviceSlug(a.pathname)) {
+      track('service_page_click', { link_location: loc, link_service: serviceSlug(a.pathname) });
     }
+  });
+
+  // First time someone starts filling in the enquiry form (compare with generate_lead to see drop-off)
+  var formStarted = false;
+  document.addEventListener('focusin', function (e) {
+    if (formStarted || !e.target.closest || !e.target.closest('#enquiryForm')) return;
+    formStarted = true;
+    track('enquiry_form_start', { form: 'enquiry' });
   });
 
   // FAQ questions and civil cards opened ("toggle" does not bubble, so listen in the capture phase)

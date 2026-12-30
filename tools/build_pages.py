@@ -562,7 +562,7 @@ def footer(prefix):
       <nav class="ft-cols" aria-label="Footer">
         <div><h4>Digital</h4>{dig}</div>
         <div><h4>Civil</h4>{civ}<a href="{prefix}services/">All services</a></div>
-        <div><h4>Contact</h4><a href="tel:+918867827244">+91 88678 27244</a><a href="tel:+917892494778">+91 78924 94778</a><a href="tel:+919481152277">+91 94811 52277</a><a href="mailto:sahyoraworks@gmail.com">sahyoraworks@gmail.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Stadium+Road+Near+Sarathi+Coffee+Curing+Dantaramakki+Chikkamagaluru+577102" target="_blank" rel="noopener">Stadium Road, Dantaramakki, Chikkamagaluru 577102</a><a href="https://www.linkedin.com/company/sahyora-digital-construction/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/sahyora.kdc/" target="_blank" rel="noopener">Instagram @sahyora.kdc</a></div>
+        <div><h4>Contact</h4><a href="tel:+918867827244">+91 88678 27244</a><a href="tel:+917892494778">+91 78924 94778</a><a href="tel:+919481152277">+91 94811 52277</a><a href="mailto:info@sahyoraworks.com">info@sahyoraworks.com</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Stadium+Road+Near+Sarathi+Coffee+Curing+Dantaramakki+Chikkamagaluru+577102" target="_blank" rel="noopener">Stadium Road, Dantaramakki, Chikkamagaluru 577102</a><a href="https://www.linkedin.com/company/sahyora-digital-construction/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/sahyora.kdc/" target="_blank" rel="noopener">Instagram @sahyora.kdc</a></div>
       </nav>
     </div>
     <div class="ft-bottom">

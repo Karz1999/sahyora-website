@@ -37,9 +37,11 @@ After each deploy, the workflow sends every URL in `sitemap.xml` to IndexNow, wh
 
 ## Analytics (Google Analytics 4)
 
-GA4 loads only after you set a real Measurement ID. Replace `G-XXXXXXXXXX` in `js/analytics.js`. Every page loads that file.
+The Measurement ID is `G-H5VX80HPK3`. The Google tag is in the `<head>` of `index.html`, `404.html` and the template in `tools/build_pages.py`. `js/analytics.js` sends the events and also contains the ID. If the ID changes, update all four and rebuild the service pages.
 
-GA4 reports visitors, sessions, traffic sources, landing pages, engagement time, scroll depth and outbound clicks without extra setup. `js/main.js` also sends these custom events:
+Only visits to sahyoraworks.com are counted. Local previews are ignored.
+
+GA4 reports visitors, sessions, traffic sources, landing pages, engagement time, scroll depth and outbound clicks without extra setup. `js/analytics.js` and `js/main.js` also send these custom events. Each one includes `page_type`, and `service_page` when it happens on a service page:
 
 | Event | When it fires |
 | --- | --- |
@@ -47,11 +49,23 @@ GA4 reports visitors, sessions, traffic sources, landing pages, engagement time,
 | `whatsapp_click` | Any WhatsApp button is clicked (`link_location` names the section) |
 | `click_to_call` / `email_click` / `directions_click` / `social_click` | Phone, email, Google Maps, Instagram or LinkedIn links |
 | `add_to_enquiry` / `remove_from_enquiry` | A service is added to or removed from the enquiry list |
+| `enquiry_form_start` | Someone starts filling in the contact form |
+| `service_page_click` | A link to a service page is clicked (`link_service` names the service) |
 | `section_view` | A section reaches the middle of the screen (shows where people stop scrolling) |
 | `faq_open` / `civil_card_open` / `enquiry_drawer_open` / `form_error` | Smaller interactions |
 | `page_not_found` | Someone lands on the 404 page |
 
-No names, phone numbers or messages are sent to Google.
+No visitor names, phone numbers or messages are sent to Google.
+
+### Settings to make in Google Analytics
+
+These are made at analytics.google.com, under **Admin**, not in the code:
+
+1. **Key events:** mark `generate_lead`, `whatsapp_click` and `click_to_call` as key events. Sending the enquiry list fires both `whatsapp_click` and `generate_lead`, so don't add the two together.
+2. **Custom definitions:** create event-scoped custom dimensions for `page_type`, `service_page`, `link_location`, `link_service`, `contact_person`, `method`, `service`, `service_category`, `section_id` and `question`. They only collect data from the day they are created.
+3. **Data retention:** set event data to 14 months.
+4. **Internal traffic:** define your office IP address under the web stream's tag settings, then activate the filter under **Data filters**.
+5. **Product links:** link Search Console, and Google Ads if you run ads.
 
 ## Local preview
 
