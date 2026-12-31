@@ -5,8 +5,8 @@ Static website for Sahyora Digital & Construction, built with HTML, CSS, and Jav
 ## Project files
 
 - `index.html` is the website entry point.
-- `css/style.css` contains the responsive layout and themes.
-- `js/main.js` handles navigation, animations, theme selection, enquiry-list interactions, and WhatsApp links.
+- `css/style.css` contains the responsive layout and the mustard theme.
+- `js/main.js` handles navigation, animations, enquiry-list interactions, and WhatsApp links.
 - `assets/` contains the site's images, service illustrations, and favicon.
 - `_v1/` is an older reference copy. It is retained in the repository but excluded from the deployed site.
 

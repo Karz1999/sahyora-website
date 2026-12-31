@@ -362,17 +362,6 @@
   const fabWa = $('.fab-wa');
   fabWa.addEventListener('click', () => { fabWa.href = picked.length ? waLink(listMessage()) : waLink(fabWa.dataset.wa); });
 
-  /* ---------------- theme switch (mustard / green) ---------------- */
-  const root = document.documentElement;
-  const themeBtn = $('[data-theme-toggle]');
-  const syncTheme = () => themeBtn.setAttribute('aria-label', `Colour theme: ${root.dataset.theme}. Switch to ${root.dataset.theme === 'mustard' ? 'green' : 'mustard'}`);
-  syncTheme();
-  themeBtn.addEventListener('click', () => {
-    root.dataset.theme = root.dataset.theme === 'mustard' ? 'green' : 'mustard';
-    try { localStorage.setItem('sahyora-theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
-    syncTheme();
-  });
-
   const drawer = $('#drawer');
   const openDrawer = () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); $('.drawer-close').focus(); };
   const closeDrawer = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); };

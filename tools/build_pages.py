@@ -29,6 +29,12 @@ DIGITAL_STEPS = [
     ("Build and launch", "We build it, test it on real phones and connect it to WhatsApp, Google and your social pages."),
     ("Grow", "Monthly updates and a simple report of visits, calls, messages and leads."),
 ]
+LABOUR_STEPS = [
+    ("Tell us the work", "Call or WhatsApp us with the type of work, how many people you need, the place and the dates."),
+    ("Get the rate", "We confirm who is available and the rate before anyone comes to your site."),
+    ("Work starts", "The workers come to your site on the agreed date."),
+    ("Stay in touch", "If you need more people, fewer people or extra days, tell us and we'll work it out with you."),
+]
 CIVIL_STEPS = [
     ("Site visit", "We visit the site, listen to what you need and check the ground, access and budget."),
     ("Plan and estimate", "Drawings, 3D views and a clear estimate, so you know what you are paying for before work starts."),
@@ -463,6 +469,39 @@ SERVICES = [
         related=["construction-company-chikkamagaluru", "building-plan-chikkamagaluru", "3d-elevation-design-chikkamagaluru"],
         wa="Hello Sahyora team, I need a JCB / excavator for some work. Can you share availability and rates?",
     ),
+    dict(
+        slug="labour-supply-chikkamagaluru", group="civil", short="Labour supply",
+        title="Labour Supply in Chikmagalur (Chikkamagaluru) | Sahyora",
+        desc="Labour supply in Chikmagalur for any kind of work: masons, helpers, carpenters, painters, electricians, loading, cleaning and coffee estate labour.",
+        h1=("Labour supply", "in Chikmagalur"), kn="ಎಲ್ಲಾ ರೀತಿಯ ಕೆಲಸಗಳಿಗೆ ಕಾರ್ಮಿಕರು",
+        lead="Skilled and general workers for any kind of work: building sites, homes, shops, farms and coffee estates in and around Chikkamagaluru.",
+        about=[
+            "Not having the right people at the right time can hold up a whole job. Tell us what work you have, and we'll arrange the labour for it.",
+            "Sahyora supplies labour in and around Chikkamagaluru (Chikmagalur), from masons, carpenters and painters to helpers, loading workers and coffee estate labour. If the work you need isn't listed here, ask us.",
+        ],
+        included=[
+            ("Masons and helpers", "For brick and block work, plastering, concreting and general site work."),
+            ("Centring and bar bending workers", "Shuttering, centring and steel work for slabs, beams and columns."),
+            ("Carpenters", "Doors, windows, furniture and general woodwork."),
+            ("Painters", "Interior and exterior painting."),
+            ("Tile and flooring workers", "Tile, granite and flooring work."),
+            ("Plumbers and electricians", "Plumbing and electrical work for new buildings and repairs."),
+            ("Welders", "Gates, grills, roofing and fabrication work."),
+            ("Loading and unloading", "Moving building materials, goods and household items."),
+            ("Coffee estate and farm labour", "Picking, weeding, planting and other estate and farm work."),
+            ("Cleaning labour", "Site, house and compound cleaning."),
+            ("Any other labour", "Need something else? Tell us the work and we'll let you know."),
+        ],
+        for_whom=["Home owners", "Builders and contractors", "Coffee and arecanut estate owners", "Farmers", "Shops, godowns and offices", "Homestays and resorts"],
+        steps=LABOUR_STEPS,
+        faqs=[
+            ("What kind of labour do you supply?", "Any kind: masons, helpers, carpenters, painters, tile workers, plumbers, electricians, welders, loading workers, estate and farm workers, and cleaners. If you need something else, ask us."),
+            ("How do I ask for labour?", "Call or WhatsApp us with the type of work, the number of people, the place and the dates. We'll confirm availability and the rate."),
+            ("What does it cost?", "It depends on the type of work, the number of people, the number of days and the location. We tell you the rate before work starts."),
+        ],
+        related=["construction-company-chikkamagaluru", "jcb-excavator-rental-earthwork-chikkamagaluru", "interior-design-chikkamagaluru"],
+        wa="Hello Sahyora team, I need labour for some work. Can you share availability and rates?",
+    ),
 ]
 
 BY_SLUG = {s["slug"]: s for s in SERVICES}
@@ -517,7 +556,6 @@ def head(prefix, title, desc, url, schema):
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{prefix}css/style.css">
   <link rel="stylesheet" href="{prefix}css/page.css">
-  <script>(function(){{try{{var t=localStorage.getItem('sahyora-theme');if(t==='green'||t==='mustard')document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
   <script type="application/ld+json">
 {json.dumps(schema, ensure_ascii=False, indent=2)}
   </script>
@@ -611,7 +649,7 @@ def service_page(s):
     url = f"{SITE}services/{s['slug']}/"
     civil = s["group"] == "civil"
     areas = CIVIL_AREAS if civil else DIGITAL_AREAS
-    steps = CIVIL_STEPS if civil else DIGITAL_STEPS
+    steps = s.get("steps") or (CIVIL_STEPS if civil else DIGITAL_STEPS)
     group_name = GROUPS[s["group"]]
     schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "@id": url + "#service", "name": s["short"] + " in Chikkamagaluru", "serviceType": s["short"],
@@ -728,7 +766,7 @@ def hub_page():
     prefix = "../"
     url = SITE + "services/"
     title = "Digital & Civil Services in Chikkamagaluru | Sahyora"
-    desc = "All Sahyora services in Chikkamagaluru (Chikmagalur): websites, apps, SEO, Google & Meta ads, social media, branding, plus building plans, 3D elevation, construction, interiors and JCB/excavator rental."
+    desc = "All Sahyora services in Chikkamagaluru (Chikmagalur): websites, apps, SEO, Google & Meta ads, social media, branding, plus building plans, 3D elevation, construction, interiors, JCB rental and labour supply."
     schema = {"@context": "https://schema.org", "@graph": [
         crumbs_schema([("Home", SITE), ("Services", url)]),
         {"@type": "ItemList", "name": "Sahyora services", "itemListElement": [
@@ -746,7 +784,7 @@ def hub_page():
         <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{prefix}">Home</a></li><li aria-current="page">Services</li></ol></nav>
         <p class="kicker">Services · Chikkamagaluru</p>
         <h1 id="pg-title">Digital and civil services <span>in Chikkamagaluru.</span></h1>
-        <p class="lead">Websites, apps and digital marketing to grow your business, and planning, construction, interiors and earthwork when you need to build. One team, based in Dantaramakki, Chikkamagaluru.</p>
+        <p class="lead">Websites, apps and digital marketing to grow your business, and planning, construction, interiors, earthwork and labour when you need to build. One team, based in Dantaramakki, Chikkamagaluru.</p>
         <div class="pg-cta">
           <a class="btn btn-accent" href="#" data-wa="Hello Sahyora team, I visited your website and have an enquiry.">WhatsApp us <span aria-hidden="true">→</span></a>
           <a class="btn btn-line" href="tel:{PHONE_MAIN[0]}">Call {PHONE_MAIN[1]}</a>
@@ -765,7 +803,7 @@ def hub_page():
     <section class="pg-sec alt pg-hub" id="civil" aria-labelledby="civ-title">
       <div class="pg-wrap">
         <h2 id="civ-title">Civil <span>works.</span></h2>
-        <p class="pg-text">Plans, 3D design, construction, interiors and earthwork in and around Chikkamagaluru, with our own machinery.</p>
+        <p class="pg-text">Plans, 3D design, construction, interiors, earthwork and labour supply in and around Chikkamagaluru, with our own machinery.</p>
         <ul class="pg-related">
 {cards('civil')}
         </ul>
